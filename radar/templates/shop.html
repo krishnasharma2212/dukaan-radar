@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="hi" data-lang="hi" data-theme="{{theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}{{city_title}}: stock, licence, pharmacist</title>
+<meta name="description" content="{{name}}{{city_title}}. Medicine stock updated {{date_en}}, drug licence and pharmacist details, phone and directions.">
+<meta name="theme-color" content="{{board}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23{{board_hex}}'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">{{ld}}</script>
+<style>
+:root{--board:#0b6a48;--line:#ffd95a;--page:#f2f6f4;--sheet:#fff;--ink:#12241d;--soft:#53685f;--rule:#d3dfd9;--tint:#e4f0ea}
+[data-theme=neela]{--board:#14469c;--page:#f1f4fa;--ink:#132038;--soft:#54617a;--rule:#d2dbea;--tint:#e3ebf8}
+[data-theme=laal]{--board:#a81f2d;--page:#faf3f3;--ink:#2c1518;--soft:#77595c;--rule:#ead5d6;--tint:#f8e6e7}
+[data-theme=jamuni]{--board:#4c2f85;--page:#f5f3fa;--ink:#211736;--soft:#645a7a;--rule:#dcd5ea;--tint:#ebe5f6}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font:400 17px/1.55 "Segoe UI",Roboto,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;padding-bottom:40px}
+[data-lang=hi] .en,[data-lang=en] .hi{display:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--line);outline-offset:3px;border-radius:4px}
+
+.sample{background:#fff3d6;color:#4a3300;text-align:center;padding:9px 16px;font-weight:600;font-size:15px}
+
+/* the shop's own signboard */
+.board{background:var(--board);color:#fff;padding:14px}
+.board-in{border:2px solid rgba(255,255,255,.55);border-radius:10px;max-width:940px;margin:0 auto;padding:18px 20px 16px;position:relative}
+.lang{position:absolute;top:12px;right:12px;background:none;border:1px solid rgba(255,255,255,.6);border-radius:99px;color:#fff;font:600 14px/1 inherit;font-family:inherit;padding:8px 13px;cursor:pointer}
+.sign{display:flex;align-items:center;gap:16px;padding-top:34px}
+.sign svg{flex:none;width:clamp(52px,13vw,84px);height:auto}
+h1{font-family:"Bahnschrift","Roboto Condensed",sans-serif-condensed,"Arial Narrow","Noto Sans Devanagari","Nirmala UI",sans-serif;font-stretch:semi-condensed;font-weight:700;font-size:clamp(32px,8.6vw,66px);line-height:1.02;letter-spacing:-.005em;overflow-wrap:anywhere}
+.also{font-weight:600;font-size:clamp(19px,4.6vw,30px);line-height:1.25;margin-top:4px}
+.addr{margin-top:14px;font-size:17px;max-width:60ch}
+.dl{color:var(--line);font-weight:600;font-size:16px;margin-top:4px;overflow-wrap:anywhere}
+
+.addr2 a{text-underline-offset:4px;text-decoration-thickness:1px}
+.addr2:empty{display:none}
+
+.reach{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:14px auto 0}
+.reach a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;border-radius:10px;background:var(--sheet);border:1px solid var(--rule);text-decoration:none;font-weight:600}
+.reach a:first-child{background:var(--board);border-color:var(--board);color:#fff}
+.reach svg{width:21px;height:21px;flex:none}
+
+section{margin-top:38px}
+h2{font-size:clamp(24px,6vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.when{color:var(--soft);margin-top:4px}
+.find{display:block;width:100%;margin-top:14px;padding:15px 18px;font:inherit;font-size:19px;color:inherit;background:var(--sheet);border:2px solid var(--board);border-radius:10px}
+.find::placeholder{color:var(--soft);opacity:1}
+.find:focus{outline:4px solid var(--tint)}
+table{width:100%;border-collapse:collapse;margin-top:14px;background:var(--sheet);border:1px solid var(--rule)}
+th{font-size:14px;font-weight:600;color:var(--soft);text-align:left;padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+td{padding:11px 14px;border-top:1px solid var(--rule);vertical-align:top}
+tbody tr:first-child td{border-top:0}
+.brand{font-weight:600;overflow-wrap:anywhere}
+.sub{display:block;font-weight:400;font-size:15px;color:var(--soft);line-height:1.35}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.more{display:block;width:100%;margin-top:10px;padding:14px;background:var(--tint);border:0;border-radius:10px;font:inherit;font-weight:600;color:inherit;cursor:pointer}
+.none{background:var(--sheet);border:1px solid var(--rule);margin-top:14px;padding:18px}
+
+/* like the licence that hangs framed on the shop wall */
+.frame{margin-top:14px;background:var(--sheet);border:7px solid var(--board);outline:2px solid var(--line);outline-offset:-13px;border-radius:4px;padding:30px 26px;display:grid;gap:26px}
+.facts{display:grid;gap:14px}
+.facts dt{color:var(--soft);font-size:15px;line-height:1.3}
+.facts dd{font-weight:600;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.person{display:flex;gap:18px;align-items:center;border-top:1px solid var(--rule);padding-top:24px}
+.person img{width:112px;height:138px;object-fit:cover;border-radius:4px;flex:none;background:var(--tint)}
+@media(min-width:720px){.frame{grid-template-columns:1.15fr 1fr;padding:38px 36px}.person{border:0;border-left:1px solid var(--rule);padding:0 0 0 30px}}
+
+.visit{display:grid;gap:12px;margin-top:12px}
+.visit p b{display:block;font-weight:400;color:var(--soft);font-size:15px}
+footer{margin-top:44px;border-top:1px solid var(--rule);padding-top:18px;color:var(--soft);font-size:15px}
+footer p+p{margin-top:8px}
+
+@media(max-width:600px){
+  thead{position:absolute;clip:rect(0 0 0 0);height:1px;overflow:hidden}
+  tr{display:flex;flex-wrap:wrap;gap:2px 16px;padding:12px 14px;border-top:1px solid var(--rule)}
+  tbody tr:first-child{border-top:0}
+  td{padding:0;border:0}
+  td.brand{flex:1 1 100%;order:-1}
+  td.word{flex:1 1 100%;font-size:15px;line-height:1.4}
+  td.num{text-align:left;font-size:16px}
+  td.num::before,td.word::before{content:attr(data-l) ": ";color:var(--soft)}
+  td:empty{display:none}
+}
+@media print{.reach,.lang,.find,.more{display:none}}
+</style>
+</head>
+<body>
+{{sample}}
+<header class="board"><div class="board-in">
+  <button class="lang" type="button" id="lang"><span class="hi">English</span><span class="en">हिंदी</span></button>
+  <div class="sign">
+    <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#fff"/><path d="M34 17h16v17h17v16H50v17H34V50H17V34h17z" fill="{{cross}}"/></svg>
+    <div><h1>{{name}}</h1>{{also}}</div>
+  </div>
+  <p class="addr">{{address}}</p>
+  {{dl}}
+  <p class="addr2">{{on_board}}</p>
+</div></header>
+
+<nav class="wrap reach">{{reach}}</nav>
+
+<main class="wrap">
+<section id="stock">
+  <h2><span class="hi">कौन सी दवा चाहिए?</span><span class="en">Which medicine do you need?</span></h2>
+  <p class="when">{{when}}</p>
+  <input class="find" id="find" type="search" autocomplete="off" aria-label="दवा खोजें / Search medicines">
+  <div id="list"></div>
+  <button class="more" id="more" type="button" hidden><span class="hi">और दवाइयाँ दिखाएँ</span><span class="en">Show more medicines</span></button>
+</section>
+
+<section id="licence">
+  <h2><span class="hi">लाइसेंस और फार्मासिस्ट</span><span class="en">Licence and pharmacist</span></h2>
+  <div class="frame">
+    <dl class="facts">
+      <div><dt><span class="hi">फार्मेसी का नाम</span><span class="en">Pharmacy</span></dt><dd>{{name}}</dd></div>
+      <div><dt><span class="hi">लाइसेंस संख्या</span><span class="en">Drug licence number</span></dt><dd>{{licences}}</dd></div>
+      <div><dt><span class="hi">लाइसेंस धारक</span><span class="en">Licence holder</span></dt><dd>{{holder}}</dd></div>
+      <div><dt><span class="hi">लाइसेंसी परिसर का पता</span><span class="en">Licensed premises</span></dt><dd>{{address}}</dd></div>
+    </dl>
+    <div class="person">{{photo}}
+      <dl class="facts">
+        <div><dt><span class="hi">फार्मासिस्ट</span><span class="en">Pharmacist</span></dt><dd>{{pharmacist}}</dd></div>
+        <div><dt><span class="hi">रजिस्ट्रेशन संख्या</span><span class="en">Registration number</span></dt><dd>{{reg_no}}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <h2><span class="hi">दुकान पर आएँ</span><span class="en">Visit the store</span></h2>
+  <div class="visit">{{visit}}</div>
+</section>
+
+<footer>
+  <p><span class="hi">यह जानकारी {{name}} ने खुद दी है और दुकान ही इसे अपडेट करती है। यह सरकारी वेबसाइट नहीं है।</span><span class="en">This information is provided and kept up to date by {{name}}. It is not a government website.</span></p>
+  <p><span class="hi">यहाँ दवा ऑनलाइन नहीं बिकती। पर्चे वाली दवा डॉक्टर का पर्चा दिखाकर दुकान से लें।</span><span class="en">Medicines are not sold on this website. Bring a doctor's prescription to the store for prescription medicines.</span></p>
+</footer>
+</main>
+
+<script type="application/json" id="data">{{data}}</script>
+<script>
+(function () {
+  var stock = JSON.parse(document.getElementById('data').textContent), root = document.documentElement;
+  var list = document.getElementById('list'), find = document.getElementById('find'), more = document.getElementById('more');
+  var STEP = 10, shown = STEP;
+  var words = {
+    hi: {brand: 'दवा', maker: 'कंपनी', generic: 'जेनेरिक नाम', qty: 'स्टॉक', mrp: 'MRP', ptr: 'PTR (अस्पताल की खरीद दर)', ptc: 'PTC (मरीज़ का दाम)', yes: 'उपलब्ध', hint: 'दवा या साल्ट का नाम लिखें',
+         none: 'यह दवा सूची में नहीं है। दुकान पर फ़ोन करके पूछ लें, वे मँगा भी सकते हैं।'},
+    en: {brand: 'Medicine', maker: 'Manufacturer name', generic: 'Generic drug name', qty: 'Stock', mrp: 'MRP', ptr: 'PTR: Price to Retail (Hospital)', ptc: 'PTC: Price to consumer', yes: 'Available', hint: 'Type a medicine or salt name',
+         none: 'This medicine is not on the list. Call the store: they may be able to order it.'}
+  };
+  var index = stock.items.map(function (i) { return [i.brand, i.generic, i.maker].join(' ').toLowerCase(); });
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function money(n) { return n == null ? '' : '₹' + Number(n).toLocaleString('en-IN', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}); }
+
+  function draw() {
+    var w = words[root.dataset.lang], ask = find.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var hits = stock.items.filter(function (_, n) { return ask.every(function (a) { return index[n].indexOf(a) >= 0; }); });
+    find.placeholder = w.hint; find.hidden = !stock.items.length;
+    if (find.hidden) return;
+    list.textContent = '';
+    more.hidden = hits.length <= shown;
+    if (!hits.length) { list.appendChild(el('p', 'none', w.none)); return; }
+    var table = el('table'), head = el('tr'), body = el('tbody');
+    // the order fixes the columns of a hospital's price list; elsewhere salt and company sit under the name
+    var columns = stock.full ? ['maker', 'brand', 'generic'].concat(stock.show) : ['brand'].concat(stock.show);
+    var number = {qty: 1, mrp: 1, ptr: 1, ptc: 1};
+    columns.forEach(function (f) { head.appendChild(el('th', number[f] ? 'num' : '', stock.full && f === 'brand' ? (root.dataset.lang === 'hi' ? 'ब्रांड नाम' : 'Brand name') : w[f])); });
+    table.appendChild(el('thead')).appendChild(head);
+    hits.slice(0, shown).forEach(function (i) {
+      var row = el('tr');
+      columns.forEach(function (f) {
+        var text = f === 'qty' ? (stock.exact ? i.qty : w.yes) : number[f] ? money(i[f]) : i[f] || '';
+        var box = el('td', f === 'brand' ? 'brand' : number[f] ? 'num' : 'word', text);
+        if (f === 'brand' && !stock.full) [i.generic, [i.maker, i.pack].filter(Boolean).join(', ')].forEach(function (t) { if (t) box.appendChild(el('span', 'sub', t)); });
+        if (f === 'brand' && stock.full && i.pack) box.appendChild(el('span', 'sub', i.pack));
+        if (f !== 'brand') box.dataset.l = w[f];
+        row.appendChild(box);
+      });
+      body.appendChild(row);
+    });
+    table.appendChild(body); list.appendChild(table);
+  }
+  find.addEventListener('input', function () { shown = find.value ? 60 : STEP; draw(); });
+  more.addEventListener('click', function () { shown += 60; draw(); });
+  document.getElementById('lang').addEventListener('click', function () {
+    root.dataset.lang = root.lang = root.dataset.lang === 'hi' ? 'en' : 'hi'; draw();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

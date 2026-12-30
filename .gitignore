@@ -1,0 +1,24 @@
+# What you find and who your clients are stays on your computer. Never commit it.
+data/
+*.sqlite
+*.sqlite-*
+*.csv
+*.xlsx
+*.xls
+!sample/*.csv
+site.zip
+
+# Cloudflare's tool keeps its login and cache here
+.wrangler/
+.env
+.env.*
+
+# Python and system junk
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/
+.playwright-mcp/

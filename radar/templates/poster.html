@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="hi" data-theme="{{theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR poster: {{name}}</title>
+<style>
+@page{size:A4 portrait;margin:0}
+:root{--board:{{board}};--line:#ffd95a}
+*{box-sizing:border-box;margin:0}
+body{background:#dfe5ea;font-family:"Segoe UI","Nirmala UI","Noto Sans Devanagari",system-ui,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{display:flex;gap:12px;align-items:center;justify-content:center;padding:14px;font-size:16px;flex-wrap:wrap}
+.bar button{font:600 16px/1 inherit;font-family:inherit;padding:13px 20px;border:0;border-radius:8px;background:#1f5fff;color:#fff;cursor:pointer}
+.sheet{width:210mm;height:297mm;margin:0 auto 24px;background:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.board{width:100%;background:var(--board);color:#fff;padding:7mm}
+.board-in{border:.7mm solid rgba(255,255,255,.6);border-radius:3mm;padding:8mm 8mm 7mm}
+h1{font-family:"Bahnschrift","Arial Narrow","Nirmala UI",sans-serif;font-stretch:semi-condensed;font-weight:700;font-size:{{name_mm}}mm;line-height:1.04;overflow-wrap:anywhere}
+.also{font-weight:600;font-size:8mm;line-height:1.25;margin-top:1.5mm}
+.dl{color:var(--line);font-weight:600;font-size:5mm;margin-top:3mm;overflow-wrap:anywhere}
+.ask{font-weight:700;font-size:11.5mm;line-height:1.22;margin-top:10mm;padding:0 12mm}
+.ask small{display:block;font-weight:400;font-size:6mm;margin-top:1.5mm;color:#444}
+.qr{width:112mm;height:112mm;margin-top:5mm}
+.qr svg{width:100%;height:100%;display:block}
+.url{font-weight:700;font-size:{{url_mm}}mm;line-height:1.2;margin-top:3mm;padding:0 10mm;overflow-wrap:anywhere}
+.what{margin-top:auto;margin-bottom:11mm;font-size:5mm;line-height:1.5;color:#333;padding:0 16mm}
+@media print{body{background:#fff}.bar{display:none}.sheet{margin:0}}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" onclick="print()">Print karo (A4)</button><span>Rangeen print, phir lamination. Counter par wahan lagao jahan grahak ko saaf dikhe.</span></div>
+<main class="sheet">
+  <div class="board"><div class="board-in"><h1>{{name}}</h1>{{also}}<p class="dl">D.L. No. {{licences}}</p></div></div>
+  <p class="ask">दवा का स्टॉक और लाइसेंस देखने के लिए स्कैन करें<small>Scan to see our medicine stock and licence</small></p>
+  <div class="qr">{{qr}}</div>
+  <p class="url">{{url_shown}}</p>
+  <p class="what">{{what}}</p>
+</main>
+</body>
+</html>

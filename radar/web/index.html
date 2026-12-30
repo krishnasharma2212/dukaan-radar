@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dukaan Radar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2440'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23ff4b4b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<main id="field">
+  <div id="map"></div>
+
+  <form id="ask" autocomplete="off">
+    <label class="where"><span class="sr">Kahan dhoondna hai</span>
+      <input id="place" type="text" placeholder="Sheher, area ya pincode" required maxlength="200"></label>
+    <fieldset id="kinds"><legend class="sr">Kya dhoondna hai</legend></fieldset>
+    <label class="far"><span class="sr">Kitni door tak</span><select id="radius"></select></label>
+    <label class="far"><span class="sr">Kahan se</span><select id="source">
+      <option value="google">Google Maps</option><option value="osm">OpenStreetMap</option></select></label>
+    <button id="go" class="main" type="submit">Dhoondo</button>
+  </form>
+
+  <section id="count" hidden>
+    <p class="found"><b id="n-found">0</b> <span id="l-found">mile</span></p>
+    <p class="open"><b id="n-open">0</b> <span>ki website nahi</span></p>
+    <p class="clock"><span id="clock"></span><span id="l-source"></span></p>
+  </section>
+
+  <ul id="keys">
+    <li><i class="plus red"></i>website nahi</li>
+    <li><i class="plus amber"></i>sirf Instagram ya link</li>
+    <li><i class="plus green"></i>website hai</li>
+  </ul>
+  <div id="tools">
+    <button type="button" id="closer" aria-label="Map paas lao">+</button>
+    <button type="button" id="wider" aria-label="Map door karo">&minus;</button>
+    <button type="button" id="hide" aria-pressed="false">Naam chhupao</button>
+    <button type="button" id="reel" aria-pressed="false">Recording mode</button>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <p id="credit">Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap</a>, <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">galti batao</a></p>
+</main>
+
+<aside id="slip">
+  <div role="tablist" id="tabs">
+    <button role="tab" data-tab="today" aria-selected="true">Aaj ki list</button>
+    <button role="tab" data-tab="all" aria-selected="false">Sab dukaan</button>
+    <button role="tab" data-tab="clients" aria-selected="false">Mere client</button>
+  </div>
+  <div id="pane" tabindex="-1"></div>
+</aside>
+
+<section id="builder" hidden aria-label="Website banao"></section>
+
+<script src="/web/map.js"></script>
+<script src="/web/words.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

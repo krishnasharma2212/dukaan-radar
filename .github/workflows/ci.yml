@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ['3.9', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -W error::SyntaxWarning -m compileall -q radar tests tools
+      - run: python -m unittest -v
+
+  screen:
+    name: screen · JavaScript and launcher
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax of every script
+        run: for file in radar/web/*.js; do node --check "$file"; done
+      - name: The app starts with one command
+        run: |
+          ./start.sh --demo --quiet --port 8791 &
+          for try in $(seq 1 20); do curl -sf http://127.0.0.1:8791/api/state > state.json && break; sleep 0.5; done
+          python3 -c "import json; s = json.load(open('state.json')); assert s['demo'] and len(s['clients']) == 2"

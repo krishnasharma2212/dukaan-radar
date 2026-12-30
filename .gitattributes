@@ -1,0 +1,7 @@
+# LF everywhere, except the Windows launcher: cmd.exe needs CRLF, also in the ZIP download.
+* text=auto eol=lf
+*.cmd -text
+*.png binary
+*.jpg binary
+*.gif binary
+docs/media/** linguist-documentation=true
