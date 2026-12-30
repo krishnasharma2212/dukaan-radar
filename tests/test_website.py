@@ -70,6 +70,9 @@ class Website(unittest.TestCase):
             self.book.set_photo(name, (SAMPLE / "pharmacist.png").read_bytes())
         return name, (self.book.folder(name) / "site" / "index.html").read_text(encoding="utf-8")
 
+    def test_hidden_parts_really_disappear(self):
+        self.assertIn("[hidden]{display:none!important}", self.make()[1])    # .find and .more set display themselves
+
     def data(self, page):
         return json.loads(re.search(r'id="data">(.*?)</script>', page, re.S).group(1))
 
