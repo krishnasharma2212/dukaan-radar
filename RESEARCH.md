@@ -15,9 +15,12 @@ So the radar works in squares (`radar/scan.py`):
 - "medical store" and "pharmacy" are both searched. Each finds shops the other misses.
 - The same shop listed twice (same phone or same name within 150 m) counts once.
 
-| Place | Radius | Time | Requests | Medical stores | No website on Google Maps | With a phone |
+| Place | Radius | Time | Requests | Found | No website on Google Maps | Of those, with a phone |
 |---|---|---|---|---|---|---|
-| Rampur, UP | 5 km | 2 min 10 s | 43 | 236 | 233 | 142 |
+| Rampur, UP: medical stores | 5 km | 2 min 10 s | 43 | 236 | 233 | 142 |
+| Rampur, UP: hospitals | 5 km | 58 s | 20 | 89 | 83 | 37 |
+
+A second run for medical stores, being filmed at the same time, took 2 min 27 s and gave the same 236 and 233.
 
 Chains (Apollo, MedPlus, Davaindia and so on) and government places are left out of these numbers: a head office runs
 their website. The numbers are what Google Maps lists on that day, not a census. UP's own licence portal counts far more.
@@ -34,8 +37,9 @@ and page number, and says who it is (`dukaan-radar/1.0.0`). No browser is needed
 Google's terms don't allow automated collection, so the radar stays small: one request at a time, a pause of 1.2 to 2.4
 seconds, at most 500 in one sitting, and it stops at the first refusal instead of working around it.
 
-**OpenStreetMap** is the source you may reuse freely, and it's built in. For now it is thin: central Lucknow, 2 km, had one
-pharmacy and no phone numbers, against more than 160 medical stores on Google Maps. Adding shops there helps everyone.
+**OpenStreetMap** is the source you may reuse freely, and it's built in. For now it is thin: within 2 km of
+Hazratganj in Lucknow it had 22 places, 2 of them pharmacies, and no phone numbers. Google Maps lists more than 160
+medical stores there. Adding shops there helps everyone.
 
 ## 3. What counts as a website
 

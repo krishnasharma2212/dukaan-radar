@@ -10,7 +10,8 @@ Pehle ye chalao: `python -m radar doctor` (Windows: `.\START.cmd doctor`). Jo li
 | Windows ka neela box: "Windows protected your PC" | File internet se aayi hai isliye. **More info**, phir **Run anyway**. Shak ho toh START.cmd ko Notepad mein kholkar padh lo, 30 line ki hai |
 | Window khulkar band ho jaati hai | ZIP ke andar se mat chalao: pehle **Extract all** karo |
 | Browser nahi khula | Kaali window mein jo pata likha hai (`http://127.0.0.1:8787`) woh browser mein daalo |
-| Phone par nahi khulta | App sirf usi computer par khulta hai, jaan-boojhkar. Phone ke liye **List copy karo** aur WhatsApp kar lo |
+| Laptop nahi hai, sirf phone hai | Google Maps app mein "medical store" likho. Jis dukaan par **Website** ka button nahi, woh list mein likho: 10 dukaan, 10 minute. Website banane ke liye kisi ka laptop ya cyber cafe |
+| App phone par nahi khulta | App sirf usi computer par khulta hai, jaan-boojhkar. Phone ke liye **List copy karo** aur WhatsApp kar lo |
 
 ## Scan
 
