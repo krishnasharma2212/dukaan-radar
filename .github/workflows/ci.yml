@@ -16,11 +16,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
-        python: ['3.9', '3.13']
+        include:
+          - { os: windows-latest, python: '3.9' }
+          - { os: windows-latest, python: '3.13' }
+          - { os: ubuntu-24.04, python: '3.9' }      # newer Ubuntu images don't offer 3.9
+          - { os: ubuntu-latest, python: '3.13' }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -W error::SyntaxWarning -m compileall -q radar tests tools
@@ -30,7 +33,7 @@ jobs:
     name: screen · JavaScript and launcher
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Syntax of every script
         run: for file in radar/web/*.js; do node --check "$file"; done
       - name: The app starts with one command
