@@ -2,7 +2,7 @@
 
 # Dukaan Radar
 
-**Type your city. In a few minutes you see every medical store and hospital on the map,
+**Type your city. In a few minutes you see its medical stores and hospitals on a map,
 and which ones have no website. Then make that website from the shop's own stock file,
 put it online for free, and print the QR for the counter.**
 
@@ -37,13 +37,13 @@ The radar works in every Indian city. Outside UP the rule doesn't apply, so the 
 ## How it works
 
 ```
-1 find     type a city      -> Google Maps, square by square: crowded markets are searched finely, fields only once
-2 sort     website or not   -> an Instagram page or WhatsApp link is not a website; chains and govt places are left out
-3 go       today's 15       -> one neighbourhood in walking order, with what to say at the counter
-4 make     5 short steps    -> details, pharmacist, stock file (Excel or CSV from the shop's billing software)
-5 live     free hosting     -> one click to your own Cloudflare account, or drag and drop a zip
-6 poster   A4 with the QR   -> print, laminate, put it at the counter
-7 weekly   new stock file   -> upload it, press "Dobara live karo". This is the work the shop pays for
+1 find     type a city      -> Google Maps, square by square; busy markets more finely
+2 sort     website or not   -> an Instagram page is not a website; chains are left out
+3 go       today's 15       -> one neighbourhood, in walking order, with what to say
+4 make     5 short steps    -> licence, pharmacist, stock from the shop's own Excel/CSV
+5 live     free hosting     -> one click to your Cloudflare account, or drag in a zip
+6 poster   A4 with the QR   -> print it, laminate it, put it at the counter
+7 weekly   new stock file   -> press "Dobara live karo". This is what the shop pays for
 ```
 
 | Today's list | The website it makes | The poster |
