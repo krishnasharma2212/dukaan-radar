@@ -12,7 +12,7 @@ The app needs Python 3.9 or newer and nothing else. Five minutes, once.
    - No Python? It offers to install the official one with winget. Say Y, wait, close the window, start again.
 4. Your browser opens the app. Keep the black window open while you use it. **Ctrl + C** stops it.
 
-Try it with made-up shops first: open a terminal in the folder and run `START.cmd --demo`.
+Try it with made-up shops first: open a terminal in the folder and run `.\START.cmd --demo`.
 
 ## Mac
 

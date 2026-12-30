@@ -1,6 +1,6 @@
 # Kuch atak gaya
 
-Pehle ye chalao: `python -m radar doctor` (Windows: `START.cmd doctor`). Jo line NAHI bolegi, uske neeche ilaaj likha hoga.
+Pehle ye chalao: `python -m radar doctor` (Windows: `.\START.cmd doctor`). Jo line NAHI bolegi, uske neeche ilaaj likha hoga.
 
 ## App kholna
 

@@ -81,7 +81,7 @@ First time with Python or stuck on a Windows warning? [SETUP.md](SETUP.md).
 
 ## Everyday commands
 
-The app does everything. The same work from a terminal (`python -m radar`, or `START.cmd` / `./start.sh`):
+The app does everything. The same work from a terminal (`python -m radar` is the same as `.\START.cmd` on Windows and `./start.sh` elsewhere):
 
 ```
 python -m radar                                             open the app
